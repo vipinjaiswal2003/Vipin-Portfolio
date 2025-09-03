@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vipin Kumar Jaiswal — Portfolio</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div>
+        <h1 class="name">Vipin Kumar Jaiswal</h1>
+        <p class="role">Frontend / Software Developer</p>
+        <p class="tagline">I build responsive, user‑centric web apps and practical tools — from invoicing and inventory dashboards to real‑time face‑recognition systems.</p>
+        <div class="cta-row">
+          <a class="btn" href="#projects">View Projects</a>
+          <a class="btn ghost" href="#contact">Contact</a>
+        </div>
+      </div>
+      <ul class="links">
+        <li><a href="tel:+919125196359">+91 9125196359</a></li>
+        <li><a href="mailto:vipinjaiswal2003@gmail.com">vipinjaiswal2003@gmail.com</a></li>
+        <li><a target="_blank" rel="noopener" href="https://www.linkedin.com/in/vipinkrjaiswal">LinkedIn</a></li>
+        <li><a target="_blank" rel="noopener" href="https://github.com/vipinjaiswal2003">GitHub</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <section id="about" class="section">
+      <div class="container">
+        <h2>About</h2>
+        <p>
+          Final‑year B.Tech (CSE – Cybersecurity) student with hands‑on experience in React/JS, HTML5, CSS3, and Python/C++.
+          I focus on clear UI, performance, and scalable, real‑world workflows for SMEs and classrooms. I enjoy turning
+          problem statements into clean, maintainable products.
+        </p>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <div class="container two-col">
+        <div>
+          <h2>Skills</h2>
+          <ul class="tags">
+            <li>React.js</li><li>JavaScript (ES6+)</li><li>HTML5</li><li>CSS3</li><li>Bootstrap</li>
+            <li>Responsive Design</li><li>UI/UX</li><li>DOM</li><li>Cross‑Browser</li>
+            <li>Node.js</li><li>Python</li><li>C++</li><li>SQL</li>
+            <li>Git & GitHub</li><li>OpenCV</li><li>Tesseract OCR</li><li>Inquirer.js</li><li>qr-image</li><li>PyQt</li>
+            <li>RESTful APIs</li><li>Agile</li><li>Debugging</li><li>Version Control</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Coursework</h3>
+          <ul class="bullets">
+            <li>Database Management Systems</li>
+            <li>Computer Networks</li>
+          </ul>
+          <h3>Interest Areas</h3>
+          <ul class="bullets">
+            <li>Front-End Engineering</li>
+            <li>UI/UX</li>
+            <li>Scalable Interfaces & SME Tools</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section alt">
+      <div class="container">
+        <h2>Projects</h2>
+
+        <article class="card">
+          <div class="card-head">
+            <h3>BillSwift — Responsive Invoice Generator</h3>
+            <div class="links-row">
+              <a target="_blank" rel="noopener" href="https://bill-swift-five.vercel.app/">Live</a>
+              <a target="_blank" rel="noopener" href="https://github.com/vipinjaiswal2003/BillSwift">Code</a>
+            </div>
+          </div>
+          <p>
+            Invoicing web app for SMEs to create itemized invoices, apply GST-style taxes/discounts, and export A4‑ready PDFs — adopted by
+            25+ users generating 100+ invoices. Real‑time invoice builder and history with search/import/export and offline‑first access.
+          </p>
+          <ul class="bullets">
+            <li>Reduced manual billing by ~80% with dynamic line items & discount logic.</li>
+            <li>Print‑ready Bootstrap layout; fixed html2canvas/jsPDF multi‑page issues via auto‑scaling.</li>
+          </ul>
+          <div class="tech tags"><span>HTML</span><span>CSS (Bootstrap)</span><span>JavaScript</span><span>LocalStorage</span></div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h3>StockPilot — Inventory Dashboard</h3>
+            <div class="links-row">
+              <a target="_blank" rel="noopener" href="https://stock-pilot-five.vercel.app/">Live</a>
+              <a target="_blank" rel="noopener" href="https://github.com/vipinjaiswal2003/StockPilot">Code</a>
+            </div>
+          </div>
+          <p>
+            Front‑end dashboard to manage products, suppliers, and stock — tested with 50+ products.
+            Modal‑based CRUD, low/out‑of‑stock alerts, supplier filters, and real‑time stats (SKU count, total stock, inventory worth).
+          </p>
+          <div class="tech tags"><span>HTML</span><span>CSS (Bootstrap)</span><span>JavaScript</span><span>JSON Import/Export</span></div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h3>FaceTrack AI — Face Recognition Attendance</h3>
+            <div class="links-row">
+              <a target="_blank" rel="noopener" href="https://github.com/vipinjaiswal2003/FaceTrack-AI">Code</a>
+            </div>
+          </div>
+          <p>
+            Real‑time attendance tracker using Python, OpenCV, and <code>face_recognition</code>, achieving ~95% accuracy and 25+ FPS on standard hardware.
+            SQL‑backed logs, low‑latency pipeline, and multi‑face detection suitable for classrooms.
+          </p>
+          <div class="tech tags"><span>Python</span><span>OpenCV</span><span>face_recognition</span><span>PyQt</span><span>MySQL/SQL</span></div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h3>ChequeVision — OCR Cheque Processing</h3>
+          </div>
+          <p>
+            OCR pipeline using OpenCV + Tesseract to extract key cheque fields (account number, IFSC, amount, date). Image pre‑processing
+            (denoise, threshold) improved OCR accuracy by ~20%. Structured SQL storage for downstream workflows.
+          </p>
+          <div class="tech tags"><span>Python</span><span>OpenCV</span><span>Tesseract</span><span>SQL</span></div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h3>QRConnect — CLI QR Generator</h3>
+            <div class="links-row">
+              <a target="_blank" rel="noopener" href="https://github.com/vipinjaiswal2003/QR-Connect">Code</a>
+            </div>
+          </div>
+          <p>
+            CLI tool that generates QR codes from input text/URLs. Uses Inquirer.js for prompts and <code>qr-image</code> for generation,
+            saving PNGs via Node.js <code>fs</code> for reuse.
+          </p>
+          <div class="tech tags"><span>Node.js</span><span>Inquirer.js</span><span>qr-image</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="education" class="section">
+      <div class="container two-col">
+        <div>
+          <h2>Education</h2>
+          <div class="edu">
+            <h4>B.Tech in Computer Science &amp; Engineering (Cybersecurity)</h4>
+            <p>Pranveer Singh Institute of Technology, Kanpur — <strong>73.3%</strong> (2022–2026)</p>
+          </div>
+          <div class="edu">
+            <h4>Intermediate (Class XII)</h4>
+            <p>Central Hindu School, Gorakhpur — <strong>70.8%</strong> (2021–2022)</p>
+          </div>
+          <div class="edu">
+            <h4>High School (Class X)</h4>
+            <p>Central Hindu School, Gorakhpur — <strong>85.6%</strong> (2019–2020)</p>
+          </div>
+        </div>
+        <div>
+          <h2>Certifications &amp; Achievements</h2>
+          <ul class="bullets">
+            <li>Full‑Stack Web Development Bootcamp — Udemy (Apr 2025)</li>
+            <li>Software Engineering Virtual Experience — Accenture/Forage (Jul 2025)</li>
+            <li>HackerRank: SQL (Sep 2023), Python (Oct 2023)</li>
+            <li>HackerRank 4‑Star; 200+ DSA problems across LeetCode/CodeChef/HackerRank</li>
+            <li>Salesforce Trailhead: Data Cloud (Beginner‑Intermediate)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section alt">
+      <div class="container">
+        <h2>Contact</h2>
+        <p>Open to internships and full‑time roles.</p>
+        <ul class="contact-list">
+          <li>📞 <a href="tel:+919125196359">+91 9125196359</a></li>
+          <li>✉️ <a href="mailto:vipinjaiswal2003@gmail.com">vipinjaiswal2003@gmail.com</a></li>
+          <li>🔗 <a target="_blank" rel="noopener" href="https://www.linkedin.com/in/vipinkrjaiswal">linkedin.com/in/vipinkrjaiswal</a></li>
+          <li>💻 <a target="_blank" rel="noopener" href="https://github.com/vipinjaiswal2003">github.com/vipinjaiswal2003</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2025 Vipin Kumar Jaiswal. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>

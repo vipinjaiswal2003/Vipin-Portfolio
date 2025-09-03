@@ -1,0 +1,41 @@
+/* Minimal, clean portfolio styling */
+:root{
+  --bg:#0b0c10;
+  --card:#111218;
+  --muted:#aab1c5;
+  --text:#e9ecf5;
+  --brand:#ffd166;
+  --brand-ink:#1e1f28;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);}
+a{color:#9ecbff;text-decoration:none}
+a:hover{text-decoration:underline}
+.container{max-width:1050px;margin:0 auto;padding:0 20px}
+.section{padding:60px 0}
+.section.alt{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.00));}
+.site-header{padding:56px 0 28px;border-bottom:1px solid rgba(255,255,255,0.08);background:linear-gradient(180deg,rgba(255,209,102,0.08),rgba(0,0,0,0));}
+.header-inner{display:flex;gap:32px;align-items:flex-start;justify-content:space-between}
+.name{font-size:40px;line-height:1.15;margin:0 0 6px 0;font-weight:800}
+.role{margin:0;color:var(--brand);font-weight:700}
+.tagline{margin:8px 0 18px;color:var(--muted);max-width:700px}
+.links{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.links a{display:inline-block;padding:8px 12px;border-radius:8px;background:var(--card);border:1px solid rgba(255,255,255,0.06)}
+.cta-row{display:flex;gap:12px}
+.btn{display:inline-block;background:var(--brand);color:#222;padding:10px 16px;border-radius:10px;font-weight:700;border:2px solid var(--brand);}
+.btn.ghost{background:transparent;color:var(--brand);}
+.two-col{display:grid;grid-template-columns:1.25fr 1fr;gap:32px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:8px 0 0 0}
+.tags li, .tech.tags span{background:var(--card);border:1px solid rgba(255,255,255,0.06);padding:6px 10px;border-radius:999px;color:#d5dbef;font-size:14px}
+.bullets{padding-left:18px;line-height:1.7;color:#cfd6eb}
+.card{background:var(--card);border:1px solid rgba(255,255,255,0.06);border-radius:16px;padding:20px;margin:18px 0;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.card-head h3{margin:0}
+.links-row{display:flex;gap:12px;flex-wrap:wrap}
+.edu{margin:10px 0 18px}
+.contact-list{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}
+.site-footer{border-top:1px solid rgba(255,255,255,0.08);padding:24px 0;color:#bfc7dd}
+@media (max-width:900px){
+  .header-inner{flex-direction:column}
+  .two-col{grid-template-columns:1fr}
+}
