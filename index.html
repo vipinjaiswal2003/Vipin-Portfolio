@@ -1,202 +1,673 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Vipin Kumar Jaiswal — Portfolio</title>
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Vipin Kumar Jaiswal — Portfolio</title>
+<meta name="description" content="Vipin Kumar Jaiswal — Cybersecurity engineer and full-stack developer building practical, real-time software: invoicing, inventory, OCR, and face recognition." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0b1220;
+    --ink-2:#111b2f;
+    --ink-3:#1c2944;
+    --line: rgba(141,160,188,0.18);
+    --paper:#e9eef5;
+    --fog:#8da0bc;
+    --fog-dim:#5f7392;
+    --cyan:#4fd8e0;
+    --cyan-dim: rgba(79,216,224,0.14);
+    --amber:#f5b942;
+    --amber-dim: rgba(245,185,66,0.14);
+    --radius: 10px;
+    --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sans: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  ::selection{ background:var(--amber); color:#1a1200; }
+
+  body{
+    margin:0;
+    background:
+      radial-gradient(1100px 500px at 85% -10%, rgba(79,216,224,0.08), transparent 60%),
+      radial-gradient(900px 500px at -10% 20%, rgba(245,185,66,0.05), transparent 55%),
+      var(--ink);
+    color:var(--paper);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{ color:inherit; }
+  .container{ max-width:1080px; margin:0 auto; padding:0 28px; }
+
+  :focus-visible{
+    outline:2px solid var(--cyan);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:0.8rem;
+    letter-spacing:0.06em;
+    color:var(--cyan);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:0 0 14px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px; height:1px;
+    background:var(--cyan);
+    opacity:0.6;
+  }
+
+  h1,h2,h3,h4{ font-family:var(--mono); margin:0; letter-spacing:-0.01em; }
+
+  /* ---------- Nav ---------- */
+  .site-nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(11,18,32,0.82);
+    backdrop-filter: blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 28px;
+  }
+  .brand{
+    font-family:var(--mono); font-weight:600; font-size:1rem;
+    color:var(--paper); text-decoration:none; letter-spacing:0.02em;
+  }
+  .brand .bracket{ color:var(--cyan); }
+  .nav-links{ list-style:none; display:flex; gap:28px; margin:0; padding:0; }
+  .nav-links a{
+    text-decoration:none; font-size:0.92rem; color:var(--fog);
+    transition:color .2s ease;
+  }
+  .nav-links a:hover{ color:var(--paper); }
+  .nav-toggle{ display:none; }
+
+  /* ---------- Hero ---------- */
+  .hero{ padding:96px 0 72px; }
+  .hero-grid{
+    display:grid; grid-template-columns: 1.3fr 0.9fr; gap:48px; align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(2.1rem, 4.6vw, 3.4rem);
+    font-weight:700; color:var(--paper); line-height:1.08;
+  }
+  .typed-role{
+    font-family:var(--mono); color:var(--cyan); font-size:clamp(1rem,2.2vw,1.25rem);
+    margin:16px 0 4px; min-height:1.6em; display:flex; align-items:center;
+  }
+  .cursor{
+    display:inline-block; width:9px; height:1.1em; background:var(--cyan);
+    margin-left:3px; animation: blink 1s steps(1) infinite;
+  }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  .hero p.tagline{
+    color:var(--fog); font-size:1.02rem; max-width:52ch; margin:18px 0 30px;
+  }
+  .cta-row{ display:flex; gap:14px; flex-wrap:wrap; }
+  .btn{
+    font-family:var(--mono); font-size:0.88rem; text-decoration:none;
+    padding:12px 22px; border-radius:6px; border:1px solid var(--cyan);
+    color:var(--ink); background:var(--cyan); font-weight:600;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{ transform:translateY(-2px); box-shadow:0 8px 24px rgba(79,216,224,0.25); }
+  .btn.ghost{ background:transparent; color:var(--paper); border-color:var(--line); }
+  .btn.ghost:hover{ border-color:var(--cyan); color:var(--cyan); box-shadow:none; }
+
+  .stat-strip{ display:flex; gap:0; margin-top:44px; border-top:1px solid var(--line); padding-top:22px; flex-wrap:wrap; }
+  .stat{ flex:1; min-width:140px; padding-right:18px; }
+  .stat .num{ font-family:var(--mono); font-size:1.5rem; color:var(--amber); font-weight:600; }
+  .stat .label{ font-size:0.8rem; color:var(--fog-dim); margin-top:2px; }
+
+  .hero-visual{ display:flex; flex-direction:column; gap:20px; }
+
+  .avatar-frame{
+    position:relative; width:150px; align-self:center;
+    filter: drop-shadow(0 10px 24px rgba(0,0,0,0.35));
+  }
+  .avatar-frame svg{ width:100%; height:100%; display:block; }
+  .avatar-frame .a-corner{
+    position:absolute; width:16px; height:16px; border-color:var(--cyan);
+  }
+  .ac-tl{ top:-6px; left:-6px; border-top:2px solid; border-left:2px solid; }
+  .ac-tr{ top:-6px; right:-6px; border-top:2px solid; border-right:2px solid; }
+  .ac-bl{ bottom:-6px; left:-6px; border-bottom:2px solid; border-left:2px solid; }
+  .ac-br{ bottom:-6px; right:-6px; border-bottom:2px solid; border-right:2px solid; }
+  .avatar-tag{
+    display:block; text-align:center; margin-top:12px;
+    font-family:var(--mono); font-size:0.68rem; letter-spacing:0.08em;
+    color:var(--fog-dim);
+  }
+
+  /* hero panel: mock scan readout */
+  .scan-panel{
+    background:var(--ink-2); border:1px solid var(--line); border-radius:var(--radius);
+    padding:22px; font-family:var(--mono); font-size:0.82rem; color:var(--fog);
+    position:relative; overflow:hidden;
+  }
+  .scan-panel .dot-row{ display:flex; gap:6px; margin-bottom:16px; }
+  .scan-panel .dot{ width:9px; height:9px; border-radius:50%; background:var(--ink-3); }
+  .scan-panel .dot.red{ background:#e5646b; opacity:.7; }
+  .scan-panel .dot.amber{ background:var(--amber); opacity:.7; }
+  .scan-panel .dot.green{ background:#5fd68a; opacity:.7; }
+  .scan-panel .line{ margin:6px 0; white-space:pre; }
+  .scan-panel .key{ color:var(--cyan); }
+  .scan-panel .val{ color:var(--paper); }
+  .scan-panel .prompt{ color:var(--amber); }
+  .scan-sweep{
+    position:absolute; left:0; right:0; height:2px;
+    background:linear-gradient(90deg, transparent, var(--cyan), transparent);
+    animation: sweep 3.2s ease-in-out infinite;
+    opacity:0.7;
+  }
+  @keyframes sweep{
+    0%{ top:8%; } 50%{ top:92%; } 100%{ top:8%; }
+  }
+
+  /* ---------- Sections ---------- */
+  .section{ padding:76px 0; border-top:1px solid var(--line); }
+  .section-head{ display:flex; align-items:baseline; justify-content:space-between; margin-bottom:36px; flex-wrap:wrap; gap:10px;}
+  .section-head h2{ font-size:1.5rem; color:var(--paper); }
+  .section-head .count{ font-family:var(--mono); color:var(--fog-dim); font-size:0.85rem; }
+
+  .about-text{ color:var(--fog); max-width:70ch; font-size:1.02rem; }
+  .about-text strong{ color:var(--paper); font-weight:600; }
+
+  /* ---------- Skills ---------- */
+  .skill-groups{ display:grid; grid-template-columns:repeat(2,1fr); gap:28px; }
+  .skill-group h3{ font-size:0.82rem; color:var(--fog-dim); font-weight:600; letter-spacing:0.05em; margin-bottom:14px; text-transform:uppercase; }
+  .tag-row{ display:flex; flex-wrap:wrap; gap:8px; }
+  .tag{
+    font-family:var(--mono); font-size:0.82rem; color:var(--fog);
+    border:1px solid var(--line); border-radius:6px; padding:6px 12px;
+    transition: all .15s ease; cursor:default;
+  }
+  .tag:hover{ color:var(--amber); border-color:var(--amber); background:var(--amber-dim); }
+
+  /* ---------- Projects ---------- */
+  .project-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:22px; }
+  .project-card{
+    position:relative; background:var(--ink-2); border:1px solid var(--line);
+    border-radius:var(--radius); padding:24px; overflow:hidden;
+    transition: border-color .2s ease, transform .2s ease;
+  }
+  .project-card:hover{ transform:translateY(-3px); border-color:transparent; }
+
+  .frame-corner{
+    position:absolute; width:16px; height:16px; opacity:0; transition:opacity .25s ease;
+    border-color:var(--amber);
+  }
+  .project-card:hover .frame-corner{ opacity:1; }
+  .fc-tl{ top:8px; left:8px; border-top:2px solid; border-left:2px solid; }
+  .fc-tr{ top:8px; right:8px; border-top:2px solid; border-right:2px solid; }
+  .fc-bl{ bottom:8px; left:8px; border-bottom:2px solid; border-left:2px solid; }
+  .fc-br{ bottom:8px; right:8px; border-bottom:2px solid; border-right:2px solid; }
+
+  .card-sweep{
+    position:absolute; left:0; right:0; top:-30%; height:40%;
+    background:linear-gradient(180deg, transparent, rgba(245,185,66,0.10), transparent);
+    opacity:0; pointer-events:none; transition:opacity .2s ease;
+  }
+  .project-card:hover .card-sweep{ opacity:1; animation: card-scan 1.4s ease-in-out; }
+  @keyframes card-scan{ 0%{ top:-30%; } 100%{ top:110%; } }
+
+  .detect-tag{
+    position:absolute; top:16px; right:16px;
+    font-family:var(--mono); font-size:0.7rem; color:var(--amber);
+    border:1px solid var(--amber); border-radius:4px; padding:3px 8px;
+    background:var(--amber-dim); opacity:0; transform:translateY(-4px);
+    transition: all .25s ease;
+  }
+  .project-card:hover .detect-tag{ opacity:1; transform:translateY(0); }
+
+  .card-head{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:10px; padding-right:70px; }
+  .card-head h3{ font-size:1.02rem; color:var(--paper); }
+  .card-date{ font-family:var(--mono); font-size:0.7rem; color:var(--fog-dim); white-space:nowrap; margin-top:3px; }
+  .card-links{ display:flex; gap:12px; margin-top:14px; }
+  .card-links a{ font-family:var(--mono); font-size:0.78rem; color:var(--cyan); text-decoration:none; border-bottom:1px solid transparent; }
+  .card-links a:hover{ border-color:var(--cyan); }
+  .project-card p{ color:var(--fog); font-size:0.92rem; margin:0 0 12px; }
+  .project-card .tech-row{ display:flex; flex-wrap:wrap; gap:6px; }
+  .project-card .tech-row span{
+    font-family:var(--mono); font-size:0.7rem; color:var(--fog-dim);
+    border:1px solid var(--line); border-radius:4px; padding:3px 7px;
+  }
+
+  /* ---------- Timeline (education + certs) ---------- */
+  .timeline{ display:grid; grid-template-columns:1fr 1fr; gap:48px; }
+  .tl-list{ position:relative; padding-left:24px; border-left:1px solid var(--line); }
+  .tl-item{ position:relative; padding-bottom:26px; }
+  .tl-item:last-child{ padding-bottom:0; }
+  .tl-item::before{
+    content:""; position:absolute; left:-29px; top:4px;
+    width:9px; height:9px; border-radius:50%; background:var(--cyan);
+    box-shadow:0 0 0 3px var(--ink);
+  }
+  .tl-item .yr{ font-family:var(--mono); font-size:0.76rem; color:var(--cyan); }
+  .tl-item h4{ font-size:0.98rem; color:var(--paper); margin:4px 0 3px; }
+  .tl-item .meta{ font-size:0.86rem; color:var(--fog); }
+
+  /* ---------- Contact ---------- */
+  .contact-panel{
+    display:flex; justify-content:space-between; align-items:center;
+    background:var(--ink-2); border:1px solid var(--line); border-radius:var(--radius);
+    padding:32px; flex-wrap:wrap; gap:20px;
+  }
+  .contact-panel h2{ font-size:1.3rem; color:var(--paper); margin-bottom:8px; }
+  .contact-panel p{ color:var(--fog); margin:0; max-width:40ch; }
+  .contact-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px; }
+  .contact-list a{ text-decoration:none; color:var(--fog); font-size:0.92rem; transition:color .15s ease; }
+  .contact-list a:hover{ color:var(--cyan); }
+
+  .site-footer{ padding:28px 0 40px; text-align:center; color:var(--fog-dim); font-size:0.82rem; }
+
+  @media (max-width: 860px){
+    .hero-grid{ grid-template-columns:1fr; }
+    .skill-groups, .project-grid, .timeline{ grid-template-columns:1fr; }
+    .nav-links{ display:none; }
+    .contact-panel{ flex-direction:column; align-items:flex-start; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+  }
+</style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
+
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a class="brand" href="#top"><span class="bracket">[</span>VJ<span class="bracket">]</span></a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header id="top" class="hero">
+    <div class="container hero-grid">
       <div>
-        <h1 class="name">Vipin Kumar Jaiswal</h1>
-        <p class="role">Frontend / Software Developer</p>
-        <p class="tagline">I build responsive, user‑centric web apps and practical tools — from invoicing and inventory dashboards to real‑time face‑recognition systems.</p>
+        <p class="eyebrow">whoami</p>
+        <h1>Vipin Kumar Jaiswal</h1>
+        <p class="typed-role"><span id="typed-text"></span><span class="cursor"></span></p>
+        <p class="tagline">
+          Cybersecurity graduate who ships practical software — invoicing tools SMEs actually use,
+          inventory dashboards, and vision systems that recognize faces and read handwriting on cheques.
+          I care about clean interfaces and code that holds up in the real world.
+        </p>
         <div class="cta-row">
           <a class="btn" href="#projects">View Projects</a>
-          <a class="btn ghost" href="#contact">Contact</a>
+          <a class="btn ghost" href="#contact">Get in Touch</a>
+        </div>
+        <div class="stat-strip">
+          <div class="stat"><div class="num">5</div><div class="label">Shipped projects</div></div>
+          <div class="stat"><div class="num">300+</div><div class="label">DSA problems solved</div></div>
+          <div class="stat"><div class="num">4★</div><div class="label">HackerRank rating</div></div>
+          <div class="stat"><div class="num">4</div><div class="label">OCI certifications</div></div>
         </div>
       </div>
-      <ul class="links">
-        <li><a href="tel:+919125196359">+91 9125196359</a></li>
-        <li><a href="mailto:vipinjaiswal2003@gmail.com">vipinjaiswal2003@gmail.com</a></li>
-        <li><a target="_blank" rel="noopener" href="https://www.linkedin.com/in/vipinkrjaiswal">LinkedIn</a></li>
-        <li><a target="_blank" rel="noopener" href="https://github.com/vipinjaiswal2003">GitHub</a></li>
-      </ul>
+
+      <div class="hero-visual">
+        <div class="avatar-frame">
+          <span class="a-corner ac-tl"></span><span class="a-corner ac-tr"></span>
+          <span class="a-corner ac-bl"></span><span class="a-corner ac-br"></span>
+          <svg viewBox="0 0 160 160" role="img" aria-label="Abstract profile avatar" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="avatarBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#16213b"/>
+                <stop offset="100%" stop-color="#0b1220"/>
+              </linearGradient>
+            </defs>
+            <circle cx="80" cy="80" r="78" fill="url(#avatarBg)" stroke="#1c2944" stroke-width="1"/>
+            <circle cx="80" cy="80" r="78" fill="none" stroke="#4fd8e0" stroke-width="1.4" opacity="0.55"/>
+            <!-- generic geometric bust silhouette, not a likeness -->
+            <path d="M80 120c-26 0-48 14-48 32v10h96v-10c0-18-22-32-48-32z" fill="#1c2944"/>
+            <path d="M80 118c-24 0-45 13-45 30v6h90v-6c0-17-21-30-45-30z" fill="#111b2f" stroke="#4fd8e0" stroke-width="1" opacity="0.9"/>
+            <circle cx="80" cy="62" r="28" fill="#1c2944" stroke="#4fd8e0" stroke-width="1" opacity="0.9"/>
+            <path d="M56 96c8 6 16 9 24 9s16-3 24-9" fill="none" stroke="#f5b942" stroke-width="1.4" opacity="0.8"/>
+          </svg>
+          <span class="avatar-tag">PROFILE.SVG</span>
+        </div>
+      </div>
+
+      <div class="scan-panel" aria-hidden="true">
+        <div class="scan-sweep"></div>
+        <div class="dot-row"><span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span></div>
+        <div class="line"><span class="prompt">&gt;</span> scan --target candidate.profile</div>
+        <div class="line"><span class="key">role</span>       <span class="val">Cybersecurity / Full-Stack</span></div>
+        <div class="line"><span class="key">stack</span>      <span class="val">React, Node, Python, SQL</span></div>
+        <div class="line"><span class="key">focus</span>      <span class="val">OCR, face recognition, UI</span></div>
+        <div class="line"><span class="key">status</span>     <span class="val">open to internships / roles</span></div>
+        <div class="line"><span class="prompt">&gt;</span> match found — confidence 98%</div>
+      </div>
+      </div>
     </div>
   </header>
 
-  <main>
-    <section id="about" class="section">
-      <div class="container">
-        <h2>About</h2>
-        <p>
-          Final‑year B.Tech (CSE – Cybersecurity) student with hands‑on experience in React/JS, HTML5, CSS3, and Python/C++.
-          I focus on clear UI, performance, and scalable, real‑world workflows for SMEs and classrooms. I enjoy turning
-          problem statements into clean, maintainable products.
-        </p>
-      </div>
-    </section>
+  <section id="about" class="section">
+    <div class="container">
+      <p class="eyebrow">about</p>
+      <div class="section-head"><h2>Building things that solve real problems</h2></div>
+      <p class="about-text">
+        I'm a <strong>B.Tech Computer Science (Cybersecurity)</strong> graduate from Pranveer Singh
+        Institute of Technology, Kanpur (CGPA: 7.6), with a foundation in Data Structures and Algorithms,
+        OOP, DBMS, Operating Systems, Computer Networks, and Software Engineering. My work sits at the
+        intersection of secure systems thinking and practical product building — I've shipped a responsive
+        invoicing app used by real small businesses, an inventory dashboard for tracking stock, and
+        computer-vision systems for attendance and cheque processing. I'm most interested in front-end
+        engineering, interface design, and building tools that make everyday workflows faster for the
+        people using them.
+      </p>
+    </div>
+  </section>
 
-    <section id="skills" class="section">
-      <div class="container two-col">
-        <div>
-          <h2>Skills</h2>
-          <ul class="tags">
-            <li>React.js</li><li>JavaScript (ES6+)</li><li>HTML5</li><li>CSS3</li><li>Bootstrap</li>
-            <li>Responsive Design</li><li>UI/UX</li><li>DOM</li><li>Cross‑Browser</li>
-            <li>Node.js</li><li>Python</li><li>C++</li><li>SQL</li>
-            <li>Git & GitHub</li><li>OpenCV</li><li>Tesseract OCR</li><li>Inquirer.js</li><li>qr-image</li><li>PyQt</li>
-            <li>RESTful APIs</li><li>Agile</li><li>Debugging</li><li>Version Control</li>
-          </ul>
+  <section id="skills" class="section">
+    <div class="container">
+      <p class="eyebrow">skills</p>
+      <div class="section-head"><h2>Tools I reach for</h2></div>
+      <div class="skill-groups">
+        <div class="skill-group">
+          <h3>Languages &amp; Data</h3>
+          <div class="tag-row">
+            <span class="tag">C++</span><span class="tag">Python</span><span class="tag">Java</span>
+            <span class="tag">SQL</span><span class="tag">MySQL</span><span class="tag">MongoDB</span>
+          </div>
         </div>
-        <div>
-          <h3>Coursework</h3>
-          <ul class="bullets">
-            <li>Database Management Systems</li>
-            <li>Computer Networks</li>
-          </ul>
-          <h3>Interest Areas</h3>
-          <ul class="bullets">
-            <li>Front-End Engineering</li>
-            <li>UI/UX</li>
-            <li>Scalable Interfaces & SME Tools</li>
-          </ul>
+        <div class="skill-group">
+          <h3>Web Development</h3>
+          <div class="tag-row">
+            <span class="tag">React.js</span><span class="tag">Node.js</span><span class="tag">Express.js</span>
+            <span class="tag">JavaScript (ES6+)</span><span class="tag">HTML5</span><span class="tag">CSS3</span>
+            <span class="tag">Bootstrap</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Vision &amp; Security</h3>
+          <div class="tag-row">
+            <span class="tag">OpenCV</span><span class="tag">Tesseract OCR</span><span class="tag">face_recognition</span>
+            <span class="tag">PyQt</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>DevOps &amp; Cloud</h3>
+          <div class="tag-row">
+            <span class="tag">Git &amp; GitHub</span><span class="tag">Linux</span><span class="tag">CI/CD</span>
+            <span class="tag">Docker</span><span class="tag">Cloud Computing</span><span class="tag">Oracle Cloud Infrastructure</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Software Practice</h3>
+          <div class="tag-row">
+            <span class="tag">API Development</span><span class="tag">SDLC</span><span class="tag">Code Optimization</span>
+            <span class="tag">Unit Testing</span><span class="tag">Debugging</span><span class="tag">Agile</span>
+          </div>
         </div>
       </div>
-    </section>
 
-    <section id="projects" class="section alt">
-      <div class="container">
-        <h2>Projects</h2>
-
-        <article class="card">
-          <div class="card-head">
-            <h3>BillSwift — Responsive Invoice Generator</h3>
-            <div class="links-row">
-              <a target="_blank" rel="noopener" href="https://bill-swift-five.vercel.app/">Live</a>
-              <a target="_blank" rel="noopener" href="https://github.com/vipinjaiswal2003/BillSwift">Code</a>
-            </div>
-          </div>
-          <p>
-            Invoicing web app for SMEs to create itemized invoices, apply GST-style taxes/discounts, and export A4‑ready PDFs — adopted by
-            25+ users generating 100+ invoices. Real‑time invoice builder and history with search/import/export and offline‑first access.
-          </p>
-          <ul class="bullets">
-            <li>Reduced manual billing by ~80% with dynamic line items & discount logic.</li>
-            <li>Print‑ready Bootstrap layout; fixed html2canvas/jsPDF multi‑page issues via auto‑scaling.</li>
-          </ul>
-          <div class="tech tags"><span>HTML</span><span>CSS (Bootstrap)</span><span>JavaScript</span><span>LocalStorage</span></div>
-        </article>
-
-        <article class="card">
-          <div class="card-head">
-            <h3>StockPilot — Inventory Dashboard</h3>
-            <div class="links-row">
-              <a target="_blank" rel="noopener" href="https://stock-pilot-five.vercel.app/">Live</a>
-              <a target="_blank" rel="noopener" href="https://github.com/vipinjaiswal2003/StockPilot">Code</a>
-            </div>
-          </div>
-          <p>
-            Front‑end dashboard to manage products, suppliers, and stock — tested with 50+ products.
-            Modal‑based CRUD, low/out‑of‑stock alerts, supplier filters, and real‑time stats (SKU count, total stock, inventory worth).
-          </p>
-          <div class="tech tags"><span>HTML</span><span>CSS (Bootstrap)</span><span>JavaScript</span><span>JSON Import/Export</span></div>
-        </article>
-
-        <article class="card">
-          <div class="card-head">
-            <h3>FaceTrack AI — Face Recognition Attendance</h3>
-            <div class="links-row">
-              <a target="_blank" rel="noopener" href="https://github.com/vipinjaiswal2003/FaceTrack-AI">Code</a>
-            </div>
-          </div>
-          <p>
-            Real‑time attendance tracker using Python, OpenCV, and <code>face_recognition</code>, achieving ~95% accuracy and 25+ FPS on standard hardware.
-            SQL‑backed logs, low‑latency pipeline, and multi‑face detection suitable for classrooms.
-          </p>
-          <div class="tech tags"><span>Python</span><span>OpenCV</span><span>face_recognition</span><span>PyQt</span><span>MySQL/SQL</span></div>
-        </article>
-
-        <article class="card">
-          <div class="card-head">
-            <h3>ChequeVision — OCR Cheque Processing</h3>
-          </div>
-          <p>
-            OCR pipeline using OpenCV + Tesseract to extract key cheque fields (account number, IFSC, amount, date). Image pre‑processing
-            (denoise, threshold) improved OCR accuracy by ~20%. Structured SQL storage for downstream workflows.
-          </p>
-          <div class="tech tags"><span>Python</span><span>OpenCV</span><span>Tesseract</span><span>SQL</span></div>
-        </article>
-
-        <article class="card">
-          <div class="card-head">
-            <h3>QRConnect — CLI QR Generator</h3>
-            <div class="links-row">
-              <a target="_blank" rel="noopener" href="https://github.com/vipinjaiswal2003/QR-Connect">Code</a>
-            </div>
-          </div>
-          <p>
-            CLI tool that generates QR codes from input text/URLs. Uses Inquirer.js for prompts and <code>qr-image</code> for generation,
-            saving PNGs via Node.js <code>fs</code> for reuse.
-          </p>
-          <div class="tech tags"><span>Node.js</span><span>Inquirer.js</span><span>qr-image</span></div>
-        </article>
+      <div style="margin-top:36px;">
+        <h3 style="font-size:0.82rem; color:var(--fog-dim); font-weight:600; letter-spacing:0.05em; margin-bottom:14px; text-transform:uppercase;">Core Coursework</h3>
+        <div class="tag-row">
+          <span class="tag">Data Structures &amp; Algorithms</span><span class="tag">DBMS</span>
+          <span class="tag">Operating Systems</span><span class="tag">Computer Networks</span>
+          <span class="tag">OOP</span><span class="tag">Software Engineering</span>
+        </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="education" class="section">
-      <div class="container two-col">
-        <div>
-          <h2>Education</h2>
-          <div class="edu">
-            <h4>B.Tech in Computer Science &amp; Engineering (Cybersecurity)</h4>
-            <p>Pranveer Singh Institute of Technology, Kanpur — <strong>74.5%</strong> (2022–2026)</p>
+  <section id="projects" class="section">
+    <div class="container">
+      <p class="eyebrow">projects</p>
+      <div class="section-head">
+        <h2>Selected work</h2>
+        <span class="count">hover a card to scan details</span>
+      </div>
+      <div class="project-grid">
+
+        <article class="project-card">
+          <span class="frame-corner fc-tl"></span><span class="frame-corner fc-tr"></span>
+          <span class="frame-corner fc-bl"></span><span class="frame-corner fc-br"></span>
+          <span class="card-sweep"></span>
+          <span class="detect-tag">25+ users · 100+ invoices</span>
+          <div class="card-head"><h3>BillSwift</h3></div>
+          <p>Responsive invoicing app for SMEs — itemized line items, GST-style tax and discount logic, and
+            print-ready PDF export, with a dynamic invoice preview and optimized layouts. Cut manual billing
+            time by roughly 80% for early users; fixed html2canvas/jsPDF multi-page issues with auto-scaling.</p>
+          <div class="tech-row"><span>HTML</span><span>Bootstrap</span><span>JavaScript</span><span>LocalStorage</span></div>
+          <div class="card-links">
+            <a target="_blank" rel="noopener" href="https://bill-swift-five.vercel.app/">Live ↗</a>
+            <a target="_blank" rel="noopener" href="https://github.com/vipinjaiswal2003/BillSwift">Code ↗</a>
           </div>
-          <div class="edu">
+        </article>
+
+        <article class="project-card">
+          <span class="frame-corner fc-tl"></span><span class="frame-corner fc-tr"></span>
+          <span class="frame-corner fc-bl"></span><span class="frame-corner fc-br"></span>
+          <span class="card-sweep"></span>
+          <span class="detect-tag">50+ products tracked</span>
+          <div class="card-head"><h3>StockPilot</h3></div>
+          <p>Inventory dashboard for managing products, suppliers, and stock levels — modal-based CRUD,
+            low/out-of-stock alerts, supplier filters, and live stats on SKU count and inventory worth.</p>
+          <div class="tech-row"><span>HTML</span><span>Bootstrap</span><span>JavaScript</span><span>JSON I/O</span></div>
+          <div class="card-links">
+            <a target="_blank" rel="noopener" href="https://stock-pilot-five.vercel.app/">Live ↗</a>
+            <a target="_blank" rel="noopener" href="https://github.com/vipinjaiswal2003/StockPilot">Code ↗</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <span class="frame-corner fc-tl"></span><span class="frame-corner fc-tr"></span>
+          <span class="frame-corner fc-bl"></span><span class="frame-corner fc-br"></span>
+          <span class="card-sweep"></span>
+          <span class="detect-tag">~95% accuracy · 25+ FPS</span>
+          <div class="card-head"><h3>FaceTrack AI</h3></div>
+          <p>Real-time attendance system using facial recognition — generates 128-dimensional face encodings
+            and matches identity by Euclidean distance, with multi-face detection and a PyQt5 interface.
+            Stores attendance and student records in MySQL with CSV export.</p>
+          <div class="tech-row"><span>Python</span><span>OpenCV</span><span>face_recognition</span><span>PyQt</span><span>MySQL</span></div>
+          <div class="card-links">
+            <a target="_blank" rel="noopener" href="https://github.com/vipinjaiswal2003/FaceTrack-AI">Code ↗</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <span class="frame-corner fc-tl"></span><span class="frame-corner fc-tr"></span>
+          <span class="frame-corner fc-bl"></span><span class="frame-corner fc-br"></span>
+          <span class="card-sweep"></span>
+          <span class="detect-tag">+20% OCR accuracy</span>
+          <div class="card-head"><h3>ChequeVision</h3></div>
+          <p>OCR pipeline that extracts account number, IFSC code, date, and amount from cheque images.
+            Preprocessing — grayscale conversion, thresholding, noise reduction, contour detection — pushed
+            accuracy up by roughly 20%, with extracted fields validated using regex and rule-based checks.</p>
+          <div class="tech-row"><span>Python</span><span>OpenCV</span><span>Tesseract</span><span>SQL</span></div>
+          <div class="card-links">
+            <a target="_blank" rel="noopener" href="#">Code (private) </a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <span class="frame-corner fc-tl"></span><span class="frame-corner fc-tr"></span>
+          <span class="frame-corner fc-bl"></span><span class="frame-corner fc-br"></span>
+          <span class="card-sweep"></span>
+          <span class="detect-tag">CLI tool</span>
+          <div class="card-head"><h3>QRConnect</h3></div>
+          <p>Command-line QR code generator — prompts for text or a URL with Inquirer.js and writes a
+            reusable PNG straight to disk via Node's file system module.</p>
+          <div class="tech-row"><span>Node.js</span><span>Inquirer.js</span><span>qr-image</span></div>
+          <div class="card-links">
+            <a target="_blank" rel="noopener" href="https://github.com/vipinjaiswal2003/QR-Connect">Code ↗</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="education" class="section">
+    <div class="container timeline">
+      <div>
+        <p class="eyebrow">education</p>
+        <div class="section-head"><h2>Academic path</h2></div>
+        <div class="tl-list">
+          <div class="tl-item">
+            <div class="yr">2022 – 2026</div>
+            <h4>B.Tech, Computer Science (Cybersecurity)</h4>
+            <div class="meta">Pranveer Singh Institute of Technology, Kanpur — CGPA 7.6</div>
+          </div>
+          <div class="tl-item">
+            <div class="yr">2021 – 2022</div>
             <h4>Intermediate (Class XII)</h4>
-            <p>Central Hindu School, Gorakhpur — <strong>70.8%</strong> (2021–2022)</p>
+            <div class="meta">Central Hindu School, Gorakhpur — 70.8%</div>
           </div>
-          <div class="edu">
+          <div class="tl-item">
+            <div class="yr">2019 – 2020</div>
             <h4>High School (Class X)</h4>
-            <p>Central Hindu School, Gorakhpur — <strong>85.6%</strong> (2019–2020)</p>
+            <div class="meta">Central Hindu School, Gorakhpur — 85.6%</div>
           </div>
-        </div>
-        <div>
-          <h2>Certifications &amp; Achievements</h2>
-          <ul class="bullets">
-            <li>Full‑Stack Web Development Bootcamp — Udemy (Apr 2025)</li>
-            <li>Software Engineering Virtual Experience — Accenture/Forage (Jul 2025)</li>
-            <li>HackerRank: SQL (Sep 2023), Python (Oct 2023)</li>
-            <li>HackerRank 4‑Star; 200+ DSA problems across LeetCode/CodeChef/HackerRank</li>
-            <li>Salesforce Trailhead: Data Cloud (Beginner‑Intermediate)</li>
-          </ul>
         </div>
       </div>
-    </section>
+      <div>
+        <p class="eyebrow">certifications</p>
+        <div class="section-head"><h2>Certifications</h2></div>
+        <div class="tl-list">
+          <div class="tl-item">
+            <div class="yr">2025</div>
+            <h4>Full-Stack Web Development</h4>
+            <div class="meta">Udemy</div>
+          </div>
+          <div class="tl-item">
+            <div class="yr">2025</div>
+            <h4>Software Engineering Virtual Experience</h4>
+            <div class="meta">Accenture · Forage</div>
+          </div>
+          <div class="tl-item">
+            <div class="yr">OCI</div>
+            <h4>Generative AI Professional</h4>
+            <div class="meta">Oracle Cloud Infrastructure</div>
+          </div>
+          <div class="tl-item">
+            <div class="yr">OCI</div>
+            <h4>Data Science Professional</h4>
+            <div class="meta">Oracle Cloud Infrastructure</div>
+          </div>
+          <div class="tl-item">
+            <div class="yr">OCI</div>
+            <h4>DevOps Professional</h4>
+            <div class="meta">Oracle Cloud Infrastructure</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <section id="contact" class="section alt">
-      <div class="container">
-        <h2>Contact</h2>
-        <p>Open to internships and full‑time roles.</p>
+  <section id="achievements" class="section">
+    <div class="container">
+      <p class="eyebrow">achievements</p>
+      <div class="section-head"><h2>Achievements</h2></div>
+      <div class="timeline">
+        <div class="tl-list">
+          <div class="tl-item">
+            <div class="yr">School level</div>
+            <h4>1st Rank, Computer Science Olympiad</h4>
+            <div class="meta">Top scorer at the school level</div>
+          </div>
+        </div>
+        <div class="tl-list">
+          <div class="tl-item">
+            <div class="yr">—</div>
+            <h4>300+ DSA problems solved</h4>
+            <div class="meta">LeetCode · HackerRank · CodeChef</div>
+          </div>
+          <div class="tl-item">
+            <div class="yr">—</div>
+            <h4>4★ Rating</h4>
+            <div class="meta">HackerRank</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <div class="container">
+      <div class="contact-panel">
+        <div>
+          <h2>Open to internships and full-time roles</h2>
+          <p>Reach out directly, or find me where I keep my code and my resume.</p>
+        </div>
         <ul class="contact-list">
-          <li>📞 <a href="tel:+919125196359">+91 9125196359</a></li>
-          <li>✉️ <a href="mailto:vipinjaiswal2003@gmail.com">vipinjaiswal2003@gmail.com</a></li>
-          <li>🔗 <a target="_blank" rel="noopener" href="https://www.linkedin.com/in/vipinkrjaiswal">linkedin.com/in/vipinkrjaiswal</a></li>
-          <li>💻 <a target="_blank" rel="noopener" href="https://github.com/vipinjaiswal2003">github.com/vipinjaiswal2003</a></li>
+          <li><a href="tel:+919125196359">+91 91251 96359</a></li>
+          <li><a href="mailto:vipinjaiswal2003@gmail.com">vipinjaiswal2003@gmail.com</a></li>
+          <li><a target="_blank" rel="noopener" href="https://www.linkedin.com/in/vipinkrjaiswal">linkedin.com/in/vipinkrjaiswal</a></li>
+          <li><a target="_blank" rel="noopener" href="https://github.com/vipinjaiswal2003">github.com/vipinjaiswal2003</a></li>
         </ul>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
 
   <footer class="site-footer">
-    <div class="container">
-      <p>© 2025 Vipin Kumar Jaiswal. All rights reserved.</p>
-    </div>
+    <div class="container">© 2026 Vipin Kumar Jaiswal. Built with care, one component at a time.</div>
   </footer>
+
+  <script>
+    (function(){
+      var roles = [
+        "Cybersecurity Engineer",
+        "Full-Stack Developer",
+        "Computer Vision Builder",
+        "Problem Solver"
+      ];
+      var el = document.getElementById('typed-text');
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (reduceMotion || !el) {
+        if (el) el.textContent = roles[0];
+        return;
+      }
+
+      var roleIndex = 0, charIndex = 0, deleting = false;
+
+      function tick(){
+        var current = roles[roleIndex];
+        if (!deleting){
+          charIndex++;
+          el.textContent = current.slice(0, charIndex);
+          if (charIndex === current.length){
+            deleting = true;
+            setTimeout(tick, 1400);
+            return;
+          }
+        } else {
+          charIndex--;
+          el.textContent = current.slice(0, charIndex);
+          if (charIndex === 0){
+            deleting = false;
+            roleIndex = (roleIndex + 1) % roles.length;
+          }
+        }
+        setTimeout(tick, deleting ? 35 : 65);
+      }
+      tick();
+    })();
+  </script>
+
 </body>
 </html>
