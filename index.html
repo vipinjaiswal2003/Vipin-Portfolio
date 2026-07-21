@@ -138,7 +138,11 @@
     position:relative; width:150px; align-self:center;
     filter: drop-shadow(0 10px 24px rgba(0,0,0,0.35));
   }
-  .avatar-frame svg{ width:100%; height:100%; display:block; }
+  .avatar-frame svg, .avatar-frame img{ width:100%; height:100%; display:block; }
+.avatar-photo{
+  border-radius:50%; object-fit:cover; aspect-ratio:1/1;
+  border:1px solid var(--ink-3);
+}
   .avatar-frame .a-corner{
     position:absolute; width:16px; height:16px; border-color:var(--cyan);
   }
@@ -344,7 +348,7 @@
             <circle cx="80" cy="62" r="28" fill="#1c2944" stroke="#4fd8e0" stroke-width="1" opacity="0.9"/>
             <path d="M56 96c8 6 16 9 24 9s16-3 24-9" fill="none" stroke="#f5b942" stroke-width="1.4" opacity="0.8"/>
           </svg>
-          <span class="avatar-tag">PROFILE.SVG</span>
+          <img src="Vipin.jpg" alt="Vipin Kumar Jaiswal" class="avatar-photo" />
         </div>
       </div>
 
