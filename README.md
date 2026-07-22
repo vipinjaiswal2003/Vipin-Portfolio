@@ -1,6 +1,6 @@
 # Vipin Kumar Jaiswal — Portfolio
 
-This is the personal portfolio website of **Vipin Kumar Jaiswal**, a final-year B.Tech Computer Science (Cybersecurity) student.
+This is the personal portfolio website of **Vipin Kumar Jaiswal**, a B.Tech Computer Science (Cybersecurity) Graduate.
 
 ## 👨‍💻 About Me
 I am a frontend / software developer with hands-on experience in building responsive, user-friendly applications.  
@@ -14,7 +14,7 @@ I’ve built projects like:
 - **QRConnect** — CLI tool for generating QR codes.
 
 ## 📚 Education
-- B.Tech in Computer Science (Cybersecurity), Pranveer Singh Institute of Technology, Kanpur — 74.5% (2022–2026)
+- B.Tech in Computer Science (Cybersecurity), Pranveer Singh Institute of Technology, Kanpur — CGPA:7.6 (2022–2026)
 - Intermediate, Central Hindu School, Gorakhpur — 70.8%
 - High School, Central Hindu School, Gorakhpur — 85.6%
 
